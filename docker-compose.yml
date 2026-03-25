@@ -1,0 +1,35 @@
+# =============================================================================
+# docker-compose.yml — Desarrollo local
+# Uso: docker compose up --build
+# =============================================================================
+
+version: "3.9"
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: calidad-señal-dashboard
+    ports:
+      - "8050:8050"
+    volumes:
+      # Hot-reload en desarrollo (montar el código)
+      - ./app.py:/app/app.py:ro
+      - ./datos2.xlsx:/app/datos2.xlsx:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8050/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# Uso:
+#   docker compose up --build        → levantar con reconstrucción
+#   docker compose up -d             → modo background
+#   docker compose logs -f           → ver logs en tiempo real
+#   docker compose down              → detener y eliminar contenedor

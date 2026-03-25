@@ -1,0 +1,28 @@
+# =============================================================================
+# render.yaml — Configuración de despliegue en Render.com
+# Docs: https://render.com/docs/render-yaml-reference
+# =============================================================================
+
+services:
+  - type: web
+    name: calidad-senal-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: oregon          # us-west — menor latencia desde América
+    plan: free              # Free tier: 512 MB RAM, 0.1 CPU (suficiente para el dashboard)
+
+    # Puerto que expone el contenedor
+    healthCheckPath: /
+
+    # Variables de entorno
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: DASH_DEBUG
+        value: "false"
+
+    # Auto-deploy al hacer push a la rama main
+    autoDeploy: true
+
+    # Rama de despliegue
+    branch: main

@@ -1,0 +1,49 @@
+# =============================================================================
+# .dockerignore — Excluir archivos innecesarios de la imagen Docker
+# =============================================================================
+
+# Control de versiones
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentación
+*.md
+docs/
+
+# Docker
+Dockerfile*
+docker-compose*
+
+# Logs
+*.log
+logs/
