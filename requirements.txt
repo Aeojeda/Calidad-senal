@@ -1,6 +1,6 @@
 # =============================================================================
 # requirements.txt — Calidad de Señal Dashboard
-# Versiones fijadas para builds reproducibles
+# xgboost removido — app usa GradientBoostingClassifier como fallback automático
 # =============================================================================
 
 # Servidor WSGI
@@ -18,7 +18,6 @@ pandas==2.2.2
 numpy==1.26.4
 scikit-learn==1.5.2
 scipy==1.13.1
-xgboost==2.1.1
 
 # Lectura Excel
 openpyxl==3.1.5
